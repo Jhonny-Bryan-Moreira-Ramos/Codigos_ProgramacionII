@@ -1,0 +1,53 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+class Almuerzo{
+    -ingredientes: Ingrediente[]
+}
+
+
+
+class Cliente{
+-nombre: String
+-cedula: String
++crearPedido()
++agregarPersonalizacion()
++pagarPedido()
+
+}
+
+
+class Ingrediente{
+    -nombre: String
+    -precio: String
+
+
+}
+
+class Pedido{
+    -almuerzo: Almuerzo
+    -cliente: Cliente
+    -cantidad: int
+    -total: double
+    +imprimirPrecio(pedido:Pedido, nuevoIngrediente: Ingrediente, cantidad:int)
+
+
+}
+
+class ElementoRestaurant{
+    -nombre: String
+    -precio: double
+    +calcularTotal()
+}
+
+Almuerzo ---u-|> ElementoRestaurant
+Pedido ---u-|> ElementoRestaurant
+
+
+Pedido -->"1"  Cliente
+
+
+Pedido -->"1" Almuerzo
+
+Almuerzo -->"*" Ingrediente
+
+@enduml

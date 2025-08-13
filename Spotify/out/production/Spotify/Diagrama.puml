@@ -1,0 +1,93 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+
+class ElementoSpotify{
+    -titulo: String
+    -favorito: boolean
+    +agregarFavoritos()
+}
+
+Cancion -u-|> ElementoSpotify
+Podcast -u-|> ElementoSpotify
+Album -u-|> ElementoSpotify
+Artista -u-|> ElementoSpotify
+
+class Cancion{
+   -duracion: int
+   -reproducciones: int
+   -album: Album
+}
+Cancion -->"1" Album
+Artista -->"*" Album
+Playlist -->"*" Cancion
+Usuario -->"*" Playlist
+
+class Podcast{
+    -duracion: int
+    -reproducciones: int
+}
+
+class Playlist{
+    -titulo: String
+    -duracion: int
+    -canciones: []canciones
+    -usuario: Usuario
+}
+
+class Artista{
+ -foto: String
+ -biografia: String
+ -albunes: []Album
+}
+
+class Album{
+   -foto: String
+   -anio: int
+}
+
+
+class Usuario{
+    -nombre: String
+    -usuario: String
+    -contrasenia: String
+    -email: : String
+    -listaPlaylist: []Playlist
+    +listarPlayListsCreados()
+    +crearPlayList()
+    +listarPodcastCreados()
+    +crearPodcast()
+    +seleccionarCancion()
+    +listarTodasLasCanciones()
+    +listarTodasLasCancionesFavoritas()
+    +listarTodasLosPodcastFavoritos()
+    +listarTodasLosAlbunes()
+    +listarTodasLosAlbunesFavoritos()
+    +listarTodasLosArtistas()
+    +listarTodasLosArtistasFavoritos()
+}
+
+class Spotify{
+    -listaPodcasts: []Podcast
+    -listaCanciones: []Cancion
+    -listaAlbunes: []Album
+    -listaArtistas: []Artista
+    -listaUsuarios: []Usuario
+    -listaPlaylist: []Playlist
+    +crearUsuario()
+    +crearCancion()
+    +crearArtista()
+    +crearAlbum()
+
+}
+
+Spotify -u->"*" Album
+Spotify -u->"*" Cancion
+Spotify -u->"*" Podcast
+Spotify -u->"*" Artista
+Spotify -u->"*" Usuario
+Spotify -u->"*" Playlist
+
+
+
+@enduml

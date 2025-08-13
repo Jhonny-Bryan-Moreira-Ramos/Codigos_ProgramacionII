@@ -1,0 +1,72 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+abstract class  FigurasGeométricas{
+# area: double
+# figura: String
+# perímetro: double
+# {abstract} calcularArea()
+# {abstract} calcularPerimetro()
+}
+
+Circunferencia -u-|> FigurasGeométricas
+Triángulo -u-|> FigurasGeométricas
+Cuadrilátero -u-|> FigurasGeométricas
+Circulo -u-|> Circunferencia
+TriánguloEquilátero -u-|> Triángulo
+TriánguloIsosceles -u-|> Triángulo
+TriánguloEscaleno -u-|> Triángulo
+TriánguloRectángulo -u-|> Triángulo
+Cuadrado -u-|> Cuadrilátero
+Rectángulo -u-|> Cuadrilátero
+
+abstract class Circunferencia{
+# radio: double
++ calcularArea()
++ calcularPerimetro()
+}
+abstract class Triángulo{
+# base: double
+# altura: double
++ calcularArea()
+}
+abstract class Cuadrilátero{
+# ladoA : double
+# ladoB : double
++ calcularArea()
++ calcularPerimetro()
+}
+class TriánguloIsosceles{
+- ladoComun:double
+
++ calcularPerimetro()
+}
+class TriánguloEscaleno{
+- ladoA:double
+- ladoB:double
+
++ calcularPerimetro()
+}
+class TriánguloEquilátero{
+
++ calcularPerimetro()
+}
+class TriánguloRectángulo{
+-altura: double
++ calcularPerimetro()
+}
+class TriánguloEquilátero{
++ calcularPerimetro()
+}
+class Circulo{
+-radio: String
+}
+class Cuadrado{
+
+}
+class Rectángulo{
+}
+
+
+
+@enduml

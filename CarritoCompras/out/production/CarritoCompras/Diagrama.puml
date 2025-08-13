@@ -1,0 +1,40 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+class Producto{
+    -nombre: String
+    -precio: double
+    -stock: int
+}
+
+class Cliente{
+    -nombre: String
+    -descuento: double
+    -carritos: ItemAgregado[]
+    -controlImpresion: boolean
+    +calcularDescuento()
+    +agregarAlCarrito()
+    +sacarDelCarrito()
+    +contarProductosEnCarrito()
+    +vaciarCarrito()
+    +listarCarrito()
+}
+
+class ItemAgregado{
+    -producto: Producto
+    -cantidad: int
+    -precio: double
+}
+
+abstract class Tienda{
+    #precioTotal: double
+    #{abstract} calcularTotal()
+}
+Cliente -u-|> Tienda
+ItemAgregado -u-|> Tienda
+
+Cliente -u->"*" ItemAgregado
+ItemAgregado -u->"1" Producto
+
+
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+abstract class Figura{
+    +calcularArea()
+    +calcularPerimertro()
+}
+
+class Cuadrado{
+    -lado: double
+    +calcularArea()
+    +calcularPerimertro()
+}
+
+class Triangulo{
+    -base: double
+    -altura: double
+    +calcularArea()
+    +calcularPerimertro()
+}
+
+class Rectangulo{
+    -base: double
+    -altura: double
+    +calcularArea()
+    +calcularPerimertro()
+}
+
+class Circulo{
+    -radio: double
+    +calcularArea()
+    +calcularPerimertro()
+}
+
+Cuadrado ---u-|> Figura
+Triangulo ---u-|> Figura
+Rectangulo ---u-|> Figura
+Circulo ---u-|> Figura
+
+
+
+
+@enduml

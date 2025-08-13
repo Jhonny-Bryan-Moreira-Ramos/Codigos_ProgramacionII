@@ -1,0 +1,76 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+
+class Persona{
+ - altura: double
+ - nombre: String
+ - peso:double
+ - edad: double
+ - dieta: Dieta
+
+ + establecerObjetivo()
+ + verificarAvances()
+ + asignarPlanDeEjercicios()
+ + realizarPlan()
+ + abandonarPlan()
+
+}
+
+Persona --> Dieta
+Persona --> Persona: -resultadoEsperado
+Persona --> " 1..5 "PlanDeEjercicios
+
+class Dieta{
+descripción: String
+}
+
+class PlanDeEjercicios{
+}
+
+PlanDeEjercicios -->Rutina
+PlanDeEjercicios --> Horario
+
+class Rutina {
+ -series: int
+ -descanso: int
+ -repeticiones: int
+
+}
+class Horario{
+dia: Día
+horaInicio: String
+horaFin: String
+}
+Horario --> Día
+enum Día{
+ - LUNES
+ - MARTES
+ - MIÉRCOLES
+ - JUEVES
+ - VIERNES
+ - SÁBADO
+ - DOMINGO
+}
+Rutina --> "*" Ejercicio
+Rutina -r-> Intensidad
+
+enum Intensidad{
+- BAJO
+- MEDIO
+- ALTO
+}
+
+class Ejercicio{
+ movimientoCorporal: String
+ GrupoMuscular: String
+
+}
+
+
+
+
+
+
+
+@enduml

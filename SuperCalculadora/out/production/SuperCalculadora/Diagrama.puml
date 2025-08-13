@@ -1,0 +1,76 @@
+@startuml
+@startuml
+'https://plantuml.com/sequence-diagram
+
+class SuperCalculadora{
+    +sumar()
+    +restar()
+    +multiplicar()
+    +dividir()
+    +sumarComplejo()
+    +restarComplejo()
+    +multiplicarComplejo()
+    +dividirComplejo()
+}
+
+SuperCalculadora --> Número
+abstract class Número{
+    #valor: double
+    #valorImaginario: double
+    #notación: String
+    # {abstract} transformarADeciaml()
+    # {abstract} transformarANotación()
+    # {abstract} obtenerDecimal()
+    # {abstract} obtenerImaginario()
+    # {abstract} validarNumero()
+}
+
+class Binario{
+    +transformarADeciaml()
+    +transformarANotación()
+    +obtenerDecimal()
+    +obtenerImaginario()
+    +validarNumero()
+}
+Binario --u-|> Número
+
+class Decimal{
+    +transformarADeciaml()
+    +transformarANotación()
+    +obtenerDecimal()
+    +obtenerImaginario()
+    +validarNumero()
+}
+Decimal --u-|> Número
+
+class Complejo{
+    +transformarADeciaml()
+    +transformarANotación()
+    +obtenerDecimal()
+    +obtenerImaginario()
+    +validarNumero()
+}
+Complejo --u-|> Número
+
+class Hexadecimal{
+    +transformarADeciaml()
+    +transformarANotación()
+    +obtenerDecimal()
+    +obtenerImaginario()
+    +validarNumero()
+}
+Hexadecimal --u-|> Número
+
+class Romano{
+    +transformarADeciaml()
+    +transformarANotación()
+    +obtenerDecimal()
+    +obtenerImaginario()
+    +obtenerValorRomano()
+    +validarNumero()
+}
+Romano --u-|> Número
+
+
+@enduml
+@enduml
